@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobral Vagas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo Sobral Vagas">
+    <h1>Sobral Vagas</h1>
+  </header>
+
+  <main>
+    <div class="cntg">
+      <div class="form-container">
+        <h2>Digite seus dados</h2>
+        <form id="curriculo-form" method="post" action="/gerar_pdf" enctype="multipart/form-data">
+          <input type="text" name="nome" placeholder="Nome">
+          <input type="email" name="email" placeholder="Email">
+          <input type="tel" name="contato" placeholder="Contato">
+
+          <input type="hidden" name="template_escolhido" id="template_escolhido" value="template1">
+
+          <label for="foto" style="color:var(--white); display:block; margin-bottom:6px;">Foto (opcional):</label>
+          <input type="file" name="foto" id="foto" accept="image/*" style="margin-bottom:12px;">
+
+          <label style="color:var(--white); display:block; margin-bottom:10px;">
+            <input type="checkbox" name="incluir_logo" value="on"> Incluir logo no PDF
+          </label>
+
+          <textarea name="objetivo" placeholder="Objetivo Profissional"></textarea>
+          <textarea name="formacao" placeholder="Formação Acadêmica"></textarea>
+          <textarea name="experiencia" placeholder="Experiência Profissional"></textarea>
+          <textarea name="habilidades" placeholder="Habilidades"></textarea>
+          <textarea name="cursos" placeholder="Cursos Complementares"></textarea>
+
+          <div class="vbpdf">
+            <button type="submit"> Visualizar currículo em PDF </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- pré-visualização do template selecionado -->
+      <div class="preview-wrapper">
+        <h2 class="preview-title">Pré-visualização</h2>
+        <div class="preview-content">
+          <div class="template-panel">
+            <h3>Escolha um template:</h3>
+            <div class="template-thumbnails">
+              <img class="template-thumb" src="{{ url_for('static', filename='template1.png') }}" alt="Template 1" data-template="1">
+              <img class="template-thumb" src="{{ url_for('static', filename='template2.png') }}" alt="Template 2" data-template="2">
+              <img class="template-thumb" src="{{ url_for('static', filename='template3.png') }}" alt="Template 3" data-template="3">
+            </div>
+          </div>
+        
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

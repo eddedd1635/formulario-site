@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Currículo - {{ dados.nome }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    .curriculo { max-width:900px; margin:30px auto; background: rgba(255,255,255,0.95); padding:20px; }
+    .cabecalho { display:flex; align-items:center; gap:16px; }
+    .foto-perfil { width:110px; height:110px; border-radius:50%; object-fit:cover; }
+    .nome { font-size:28px; font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="curriculo">
+    <div class="cabecalho">
+      <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" style="width:80px;">
+      <div>
+        <div class="nome">{{ dados.nome }}</div>
+        <div><strong>Email:</strong> {{ dados.email }} — <strong>Contato:</strong> {{ dados.contato }}</div>
+      </div>
+      {% if dados.foto %}
+      <div style="margin-left:auto;">
+        <img src="{{ url_for('static', filename='uploads/' + dados.foto) }}" alt="Foto" class="foto-perfil">
+      </div>
+      {% endif %}
+    </div>
+
+    <h2>Objetivo</h2>
+    <p>{{ dados.objetivo }}</p>
+
+    <h2>Formação</h2>
+    <p>{{ dados.formacao }}</p>
+
+    <h2>Experiência</h2>
+    <p>{{ dados.experiencia }}</p>
+
+    <h2>Habilidades</h2>
+    <p>{{ dados.habilidades }}</p>
+
+    <h2>Cursos</h2>
+    <p>{{ dados.cursos }}</p>
+  </div>
+</body>
+</html>
